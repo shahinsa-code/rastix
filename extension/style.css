@@ -1,0 +1,90 @@
+html.vazir-on.vazir-font-ready body,
+html.vazir-on.vazir-font-ready body :is(button, input, select, textarea, label, p, li, h1, h2, h3, h4, h5, h6, dt, dd, td, th, blockquote, summary, [contenteditable="true"], [role="textbox"], [data-message-author-role], .whitespace-pre-wrap, .font-sans, .markdown, .prose, .rastix-grok :is([data-vz-dir], .message-bubble, .response-content-markdown, [data-message-id], .tiptap, .ProseMirror)):not(:where(svg, math, .katex, .katex-display, code, pre, kbd, samp, [class*="font-mono"], .monaco-editor, .cm-editor, .material-icons, [class*="material-icons"], [class*="material-symbols"], .fa, .fas, .far, .fab, .fal, .fad, .fat, .fa-solid, .fa-regular, .fa-brands, [class*="icon-font"], [class*="iconfont"], [class*="font-icon"], [class*="codicon"], [class*="glyphicon"], [data-vz-skip], [data-icon], [role="img"], :is(svg, math, .katex, .katex-display, code, pre, kbd, samp, [class*="font-mono"], .monaco-editor, .cm-editor, .material-icons, [class*="material-icons"], [class*="material-symbols"], .fa, .fas, .far, .fab, .fal, .fad, .fat, .fa-solid, .fa-regular, .fa-brands, [class*="icon-font"], [class*="iconfont"], [class*="font-icon"], [class*="codicon"], [class*="glyphicon"], [data-vz-skip], [data-icon], [role="img"]) *)) {
+  font-family: "VazirmatnExt", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif !important;
+}
+html.vazir-on [data-vz-dir] {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  text-align: start !important;
+}
+html.vazir-on :is(table th, table td, [role="table"] [role="columnheader"], [role="table"] [role="cell"], [role="table"] [role="rowheader"]) {
+  text-align: center !important;
+}
+html.vazir-on :is(code, pre, pre *, kbd, samp, [class*="font-mono"]):not(:where(.katex, .katex *, svg, svg *, math, math *)) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace !important;
+}
+/* Match the supplied RTL Fix's CSS-only composer behavior. */
+html.vazir-on:not(.rastix-grok) :is(main :is(#prompt-textarea, .ProseMirror, [contenteditable]:not([contenteditable="false"]), [role="textbox"]), #prompt-textarea),
+html.vazir-on:not(.rastix-grok) :is(main :is(#prompt-textarea, .ProseMirror, [contenteditable]:not([contenteditable="false"]), [role="textbox"]), #prompt-textarea) p {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext !important;
+}
+/* Isolate semantic inline code without wrapping ordinary text nodes. */
+html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) :is(pre, code, kbd, samp):not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) pre:not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) { text-align: left !important; }
+
+html.vazir-on :is(td, th, [role="cell"], [role="columnheader"], [role="rowheader"]) [data-vz-dir] { text-align: center !important; }
+
+/* Chart titles, axes, labels and legends rendered as SVG text.
+   Preserve the renderer's anchoring, geometry, font size and weight.
+   Do not apply this rule to path-based icons, icon fonts or math. */
+html.vazir-on.vazir-font-ready :is(main,[data-message-author-role],.rastix-grok :is([role="main"],.message-bubble,.response-content-markdown,[data-message-id])) svg :is(text, tspan, textPath):not(:where(
+  math *, .katex *, .katex-display *, mjx-container *, .MathJax *,
+  pre *, code *, .monaco-editor *, .cm-editor *, [contenteditable] *,
+  [data-vz-skip], [data-vz-skip] *, [data-icon], [data-icon] *,
+  .material-icons, .material-icons *, [class*="material-symbols"], [class*="material-symbols"] *,
+  [class*="icon-font"], [class*="icon-font"] *, [class*="iconfont"], [class*="iconfont"] *,
+  .fa, .fa *, .fas, .fas *, .far, .far *, .fab, .fab *, [class*="font-mono"], [class*="font-mono"] *
+)) {
+  font-family: "VazirmatnExt", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif !important;
+}
+
+/* HTML tick labels, including those inside SVG foreignObject. */
+html.vazir-on.vazir-font-ready :is(main,[data-message-author-role],.rastix-grok :is([role="main"],.message-bubble,.response-content-markdown,[data-message-id])) :is(svg foreignObject, .recharts-legend-wrapper, .recharts-tooltip-wrapper, [data-vz-chart-label]) :is(span,div,p),
+html.vazir-on.vazir-font-ready [data-vz-chart-label],
+html.vazir-on.vazir-font-ready [data-vz-chart-label] tspan {
+  font-family: "VazirmatnExt", system-ui, sans-serif !important;
+}
+html.vazir-on [data-vz-chart-label]:not(text) {
+  text-align: center !important;
+  justify-content: center !important;
+}
+html.vazir-on [data-vz-chart-label] {
+  translate: var(--vz-chart-offset, 0px) 0 !important;
+}
+
+/* Equal physical insets keep RTL and LTR rows on the same column axis.
+   A direction-dependent end inset can otherwise shift their centers. */
+html.vazir-on :is(table th, table td, [role="table"] :is([role="columnheader"], [role="cell"], [role="rowheader"])):not(:where([contenteditable="true"] *, [data-vz-skip] *)) {
+  padding-inline: 0.75rem !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+  justify-content: center !important;
+}
+html.vazir-on :is(th,td,[role="columnheader"],[role="cell"],[role="rowheader"]) > :is(div,p,span),
+html.vazir-on :is(th,td,[role="columnheader"],[role="cell"],[role="rowheader"]) > div > :is(div,p,span) {
+  text-align: center !important;
+  text-indent: 0 !important;
+  justify-content: center !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+/* Match captions and standalone headings immediately introducing a table.
+   Keep regular headings and the table's column order intact. */
+html.vazir-on table > caption,
+html.vazir-on :is(main,[data-message-author-role],.rastix-grok :is([role="main"],.message-bubble,.response-content-markdown,[data-message-id])) :is(h1,h2,h3,h4,h5,h6,[role="heading"]):has(+ :is(table,[role="table"]), + :is(div,figure) > table, + div > div > table, + div > div > div > table, + div > div > div > div > table, + div > div > div > div > div > table, + div > [role="table"]) {
+  text-align: center !important;
+  text-indent: 0 !important;
+  padding-inline: 0 !important;
+  justify-content: center !important;
+}
+
+/* Keep Grok's native dir=auto and editing selection. */
+html.rastix-grok :is([data-composer-field], [data-composer-surface], #grok-content-area, main, [role="main"]) :is(textarea, .ProseMirror, [contenteditable="true"][role="textbox"], .ProseMirror p):not(:where(.monaco-editor *, .cm-editor *, pre *, code *)) {
+  unicode-bidi: plaintext !important;
+  text-align: start !important;
+}
