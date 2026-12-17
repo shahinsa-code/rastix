@@ -136,9 +136,11 @@
     let count = 0, rtl = 0;
     for (const child of el.children) if (child.tagName === 'LI') {
       count++;
-      if (child.hasAttribute(DIR_ATTR)) rtl++;
+      if (child.hasAttribute(DIR_ATTR) || child.getAttribute('dir') === 'rtl') rtl++;
     }
-    setRtl(el, count > 0 && rtl > count / 2);
+    // Be more aggressive: if any item is RTL, make the whole list RTL so markers move right.
+    const shouldRtl = count > 0 && rtl > 0;
+    setRtl(el, shouldRtl);
   }
   function take(set) {
     const item = set.values().next().value;

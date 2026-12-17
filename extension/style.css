@@ -7,6 +7,83 @@ html.vazir-on [data-vz-dir] {
   unicode-bidi: isolate !important;
   text-align: start !important;
 }
+
+/* === Stronger Fix for RTL list markers (ChatGPT + Grok) ===
+   Forces bullets/numbers to the right side even against site-specific padding-left. */
+html.vazir-on :is(
+  [data-message-author-role],
+  .markdown,
+  .prose,
+  .message-bubble,
+  .response-content-markdown,
+  [data-message-id],
+  main
+) ul:has(> li[data-vz-dir]),
+html.vazir-on :is(
+  [data-message-author-role],
+  .markdown,
+  .prose,
+  .message-bubble,
+  .response-content-markdown,
+  [data-message-id],
+  main
+) ol:has(> li[data-vz-dir]),
+html.vazir-on ul[data-vz-dir],
+html.vazir-on ol[data-vz-dir] {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  padding-left: 0 !important;
+  padding-right: 1.75em !important;
+  padding-inline-start: 1.75em !important;
+  padding-inline-end: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-inline-start: 0 !important;
+  list-style-position: outside !important;
+  list-style-type: disc !important;
+}
+
+html.vazir-on :is(
+  [data-message-author-role],
+  .markdown,
+  .prose,
+  .message-bubble,
+  .response-content-markdown,
+  [data-message-id],
+  main
+) ul:has(> li[data-vz-dir]) > li,
+html.vazir-on :is(
+  [data-message-author-role],
+  .markdown,
+  .prose,
+  .message-bubble,
+  .response-content-markdown,
+  [data-message-id],
+  main
+) ol:has(> li[data-vz-dir]) > li,
+html.vazir-on ul[data-vz-dir] > li,
+html.vazir-on ol[data-vz-dir] > li {
+  direction: rtl !important;
+  text-align: start !important;
+  padding-left: 0 !important;
+  padding-right: 0.25em !important;
+  padding-inline-start: 0.25em !important;
+  padding-inline-end: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Force marker to follow the RTL start side */
+html.vazir-on ul:has(> li[data-vz-dir]) > li::marker,
+html.vazir-on ol:has(> li[data-vz-dir]) > li::marker,
+html.vazir-on ul[data-vz-dir] > li::marker,
+html.vazir-on ol[data-vz-dir] > li::marker {
+  unicode-bidi: isolate !important;
+  direction: rtl !important;
+}
+/* === end stronger list fix === */
+
+
 html.vazir-on :is(table th, table td, [role="table"] [role="columnheader"], [role="table"] [role="cell"], [role="table"] [role="rowheader"]) {
   text-align: center !important;
 }
