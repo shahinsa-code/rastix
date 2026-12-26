@@ -1,3 +1,21 @@
+# Rastix 1.7.0 — 2026-12-26
+
+- Render supported Persian Plain text blocks with Vazirmatn, per-line direction and isolated amounts.
+- Support plain text cards with toolbars and read-only line-based layouts.
+- Include ChatGPT composer improvements from the 1.6.7 test build. Remove the diagnostic shortcut used during testing.
+- Retain the existing host scope, offline font and incremental processing.
+
+# Rastix 1.6.7
+
+- Improve English-first Persian drafts and per-paragraph direction in ChatGPT.
+- Keep currency and percent labels aligned after blur and remove stale labels on editor reset.
+- Limit draft processing and avoid rewriting editor text or selection.
+- Add offline regression coverage for five composer layouts. Site access is unchanged from 1.6.2.
+
+# Rastix 1.6.2
+
+- Improve RTL list marker placement.
+
 # Rastix 1.6.0
 
 Added grok.com, native composer direction, and Grok message, table and SVG support. Renamed RastMatn to Rastix. Retained the previous icon pending final artwork.
