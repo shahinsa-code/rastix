@@ -107,7 +107,11 @@
     if (on) {
       if (!previous.has(el)) previous.set(el, el.getAttribute('dir'));
       if (!el.hasAttribute(DIR_ATTR)) el.setAttribute(DIR_ATTR, '1');
-      if (el.getAttribute('dir') !== 'rtl') el.setAttribute('dir', 'rtl');
+      // An explicit dir excludes the subtree from an ancestor's dir=auto
+      // calculation. Keep the native signal intact and use [data-vz-dir] CSS.
+      if (el.getAttribute('dir') !== 'rtl' && !el.closest('[dir="auto" i]')) {
+        el.setAttribute('dir', 'rtl');
+      }
     } else if (previous.has(el)) {
       const original = previous.get(el);
       el.removeAttribute(DIR_ATTR);
@@ -124,7 +128,7 @@
     if (!isBlock(el)) { setRtl(el, false); cachedText.delete(el); return; }
     if (el.tagName === 'LI' && el.parentElement?.matches(LIST)) lists.add(el.parentElement);
     const text = ownText(el);
-    if (cachedText.get(el) === text && (!previous.has(el) || el.getAttribute('dir') === 'rtl')) return;
+    if (cachedText.get(el) === text && (!previous.has(el) || el.getAttribute('dir') === 'rtl' || el.closest('[dir="auto" i]'))) return;
     cachedText.set(el, text);
     // Digits and punctuation alone should not turn an English sentence RTL.
     const letters = grok ? text.replace(/[^\p{L}]/gu, '') : text;

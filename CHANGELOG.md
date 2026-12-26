@@ -1,3 +1,9 @@
+# Rastix 1.7.2 — 2026-12-26
+
+- Preserve native table column order inside auto-direction containers. Apply text direction through CSS there so the browser can still detect the surrounding direction.
+- Keep table headers and cells centered in Vazirmatn. Add regression coverage for eight layouts and dynamically inserted tables.
+- Use the new transparent teal Rastix icon in eight sizes for Chrome and the toolbar. Site access and permissions are unchanged.
+
 # Rastix 1.7.0 — 2026-12-26
 
 - Render supported Persian Plain text blocks with Vazirmatn, per-line direction and isolated amounts.

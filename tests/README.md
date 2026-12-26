@@ -10,6 +10,7 @@ python tests/checklist.py
 python tests/charts.py
 python tests/axes.py
 python tests/tables.py
+python tests/order.py
 ```
 
 Optionally set CHROMIUM_PATH to a Chromium executable. These tests inject the packaged scripts and styles directly into synthetic pages. They cover mixed text, dynamic updates, tables, the composer, code, icons, chart labels and a 2,500-paragraph fixture. They do not install the extension or measure real-world FPS.
@@ -27,3 +28,7 @@ Run `python tests/composer.py` from the repository root. This loads every manife
 ## Plain text
 
 Run `python tests/plain.py` to check plain text, copy fidelity, read-only line layouts, toolbar visibility and code exclusions. The clipboard test replaces the test browser's clipboard. Use an isolated test environment.
+
+## Table order
+
+Set CHROMIUM_PATH to the Chromium executable for the order test. It compares the first two headers’ physical positions before and after loading Rastix across eight layouts, then checks a dynamically appended table. It also verifies centered text and the Vazirmatn font stack.
