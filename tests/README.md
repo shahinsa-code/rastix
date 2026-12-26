@@ -19,3 +19,11 @@ For a live smoke test, load the extension in Chrome, refresh ChatGPT, test a mix
 ## Grok
 
 Run `python tests/grok.py` with Chrome for Testing and CHROMIUM_PATH for an unpacked install against intercepted offline pages. Set INJECT_ONLY=1 for headless shell (direct injection with static manifest checks only). Optional GROK_HTML accepts a public Grok homepage snapshot. No chat is sent. For live checks, verify mixed text, streaming, code and scrolling on grok.com after reloading the tab.
+
+## ChatGPT composer
+
+Run `python tests/composer.py` from the repository root. This loads every manifest script into five synthetic editors. It checks word positions, paragraph directions, unchanged text and highlight ranges before and after blur, then clears the draft. The range count alone does not validate pixels. Also inspect the visible order of `$250`, `20%` and `$200` after clicking outside the editor, and check that editing a digit and copying the text still work.
+
+## Plain text
+
+Run `python tests/plain.py` to check plain text, copy fidelity, read-only line layouts, toolbar visibility and code exclusions. The clipboard test replaces the test browser's clipboard. Use an isolated test environment.

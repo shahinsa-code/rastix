@@ -12,13 +12,13 @@ with sync_playwright() as pw:
     page.set_content(html)
     page.evaluate("""()=>{document.querySelector('#messages').innerHTML='<article class="markdown"><p>سلام</p><p>English paragraph</p></article>'.repeat(1250);window.metrics={queries:0,computed:0}; const old=Element.prototype.querySelectorAll;Element.prototype.querySelectorAll=function(...args){metrics.queries++;return old.apply(this,args)};const g=window.getComputedStyle;window.getComputedStyle=function(...args){metrics.computed++;return g.apply(this,args)}}""")
     page.add_style_tag(path=str(D/'style.css'))
-    for name in ['content.js','font.js','charts.js']:page.evaluate((D/name).read_text())
+    for name in ['content.js','font.js','charts.js','amounts.js']:page.evaluate((D/name).read_text())
     page.wait_for_timeout(1600)
     result=page.evaluate("""()=>{const q=id=>document.getElementById(id),g=id=>getComputedStyle(q(id));return {font:document.fonts.check('16px VazirmatnExt')&&document.documentElement.classList.contains('vazir-font-ready'),mixed:q('mixed').dir,user:q('user').dir,english:q('english').dir,table:g('cell').textAlign,list:q('list').dir,code:g('code').direction,mono:g('code').fontFamily,inline:g('inline').unicodeBidi,editor:g('edit').direction,editorBidi:g('edit').unicodeBidi,editorUntouched:!q('edit').hasAttribute('data-vz-dir')&&!q('edit').querySelector('bdi'),math:g('math').fontFamily,icon:g('icon').fontFamily,rtlCount:document.querySelectorAll('#messages [data-vz-dir]').length,queries:metrics.queries}}""")
     print(json.dumps(result,ensure_ascii=False))
     assert result['font'] and result['mixed']==result['user']==result['list']==result['editor']=='rtl'
     assert result['english']==result['code']=='ltr' and result['table']=='center'
-    assert result['editorBidi']=='plaintext' and result['editorUntouched'] and result['inline']=='isolate' and 'mono' in result['mono']
+    assert result['editorBidi']=='isolate' and result['editorUntouched'] and result['inline']=='isolate' and 'mono' in result['mono']
     assert result['math']=='serif' and result['icon']=='monospace' and result['rtlCount']==1250 and result['queries']==0
     page.evaluate("""()=>{mixed.textContent='English only';li.textContent='English only';messages.insertAdjacentHTML('beforeend','<article><p id="new">سلام</p></article>'); const ed=document.querySelector('#edit');const sel=window.getSelection();const range=document.createRange();range.selectNodeContents(ed);range.collapse(false);sel.removeAllRanges();sel.addRange(range);document.execCommand('insertText',false,' فارسی');}""")
     page.wait_for_timeout(400)
