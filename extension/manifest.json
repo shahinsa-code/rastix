@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Rastix | راستیکس",
-  "description": "نمایش بهتر متن فارسی و انگلیسی در ChatGPT و Grok با وزیرمتن، تنظیم جهت متن و تراز جدول‌ها و نمودارهای سازگار. (اصلاح بولت‌های لیست)",
-  "version": "1.6.2",
+  "description": "خواندن و نوشتن فارسی در ChatGPT و Grok با وزیرمتن، جهت خودکار متن دوزبانه و نمایش بهتر جدول، نمودار و Plain text.",
+  "version": "1.7.0",
   "content_scripts": [
     {
       "matches": [
@@ -11,9 +11,11 @@
         "https://grok.com/*"
       ],
       "js": [
+        "plain.js",
         "content.js",
         "font.js",
-        "charts.js"
+        "charts.js",
+        "amounts.js"
       ],
       "run_at": "document_end",
       "all_frames": false,

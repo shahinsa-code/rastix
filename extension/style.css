@@ -90,19 +90,26 @@ html.vazir-on :is(table th, table td, [role="table"] [role="columnheader"], [rol
 html.vazir-on :is(code, pre, pre *, kbd, samp, [class*="font-mono"]):not(:where(.katex, .katex *, svg, svg *, math, math *)) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace !important;
 }
-/* Match the supplied RTL Fix's CSS-only composer behavior. */
+/* Default direction for ChatGPT editors. */
 html.vazir-on:not(.rastix-grok) :is(main :is(#prompt-textarea, .ProseMirror, [contenteditable]:not([contenteditable="false"]), [role="textbox"]), #prompt-textarea),
 html.vazir-on:not(.rastix-grok) :is(main :is(#prompt-textarea, .ProseMirror, [contenteditable]:not([contenteditable="false"]), [role="textbox"]), #prompt-textarea) p {
   direction: rtl !important;
   text-align: right !important;
-  unicode-bidi: plaintext !important;
+  unicode-bidi: isolate !important;
+}
+/* A leading Latin product name must not reset the base direction. */
+html.vazir-on:not(.rastix-grok) :is(#prompt-textarea, .ProseMirror[contenteditable="true"], main [contenteditable="true"][role="textbox"], form [contenteditable="true"], [data-testid="composer"] [contenteditable="true"], main [contenteditable="true"]:not(article *,pre *,code *)),
+html.vazir-on:not(.rastix-grok) :is(#prompt-textarea, .ProseMirror[contenteditable="true"], main [contenteditable="true"][role="textbox"], form [contenteditable="true"], [data-testid="composer"] [contenteditable="true"], main [contenteditable="true"]:not(article *,pre *,code *)) :where(p,div) {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
 }
 /* Isolate semantic inline code without wrapping ordinary text nodes. */
-html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) :is(pre, code, kbd, samp):not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) {
+html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) :is(pre, code, kbd, samp):not([data-rx-prose]):not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) {
   direction: ltr !important;
   unicode-bidi: isolate !important;
 }
-html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) pre:not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) { text-align: left !important; }
+html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) pre:not([data-rx-prose]):not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) { text-align: left !important; }
 
 html.vazir-on :is(td, th, [role="cell"], [role="columnheader"], [role="rowheader"]) [data-vz-dir] { text-align: center !important; }
 
@@ -165,3 +172,37 @@ html.rastix-grok :is([data-composer-field], [data-composer-surface], #grok-conte
   unicode-bidi: plaintext !important;
   text-align: start !important;
 }
+
+/* Persian prose only. Keep toolbar and code syntax outside these rules. */
+html.vazir-on body pre:is([data-rx-prose],:has([data-rx-prose])),
+html.vazir-on body pre [data-rx-prose] {
+  text-align: start !important;
+}
+html.vazir-on body pre[data-rx-prose],
+html.vazir-on body pre [data-rx-prose],
+html.vazir-on body pre [data-rx-prose] :is(span,bdi),
+html.vazir-on body pre[data-rx-prose] :is(span,bdi) {
+  font-family: "VazirmatnExt",Tahoma,sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.9 !important;
+  letter-spacing: normal !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+html.vazir-on body pre[data-rx-prose],
+html.vazir-on body pre [data-rx-prose] {
+  display:block !important;
+  unicode-bidi:isolate !important;
+}
+html.vazir-on body pre[data-rx-prose="rtl"],
+html.vazir-on body pre [data-rx-prose="rtl"] {direction:rtl !important;}
+html.vazir-on body pre [data-rx-prose="ltr"] {direction:ltr !important;}
+html.vazir-on body pre [data-rx-line] {
+  display:inline-block !important;
+  width:100% !important;
+  text-align:start !important;
+  vertical-align:top;
+  unicode-bidi:isolate !important;
+}
+html.vazir-on body pre [data-rx-line] bdi {direction:ltr !important;unicode-bidi:isolate !important;}
+html.vazir-on [data-rx-source] {display:none!important}

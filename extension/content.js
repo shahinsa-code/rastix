@@ -56,6 +56,7 @@
     if (!scan || scan.root !== root || !root.contains(scan.currentNode)) {
       scan = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
         acceptNode(node) {
+          globalThis.__rxInspect?.(node);
           return node.matches(IGNORE) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
         }
       });
@@ -84,6 +85,7 @@
     }
   }
   function queueRoot(el) {
+    globalThis.__rxInspect?.(el);
     if (!el || !el.isConnected || el.closest(IGNORE)) return;
     // A pending ancestor already covers this subtree.
     for (let p = el; p; p = p.parentElement) if (roots.has(p) && p !== scan?.root) return;
@@ -177,6 +179,8 @@
     const observer = new MutationObserver(records => {
       for (const record of records) {
         const el = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+        if (el && record.type==='childList') globalThis.__rastixAmountsChanged?.(el);
+        if (el) { const pre = el.closest("pre,.cm-editor,[data-rx-source],.language-plaintext,.language-text"); if (pre) { globalThis.__rastixPlain?.(pre.closest("pre") || pre); continue; } if (el.hasAttribute("data-rx-card")) globalThis.__rastixPlain?.(el); }
         if (!el || el.closest(IGNORE)) continue;
         queueAncestors(el);
         if (record.type === 'childList') for (const added of record.addedNodes) {
@@ -197,4 +201,88 @@
   }
   if (document.body) init();
   else document.addEventListener('DOMContentLoaded', init, {once: true});
+})();
+
+// ChatGPT composer: only change an external stylesheet, never the editable DOM.
+(() => {
+  if (location.hostname === 'grok.com') return;
+  const match = ':is(#prompt-textarea, .ProseMirror[contenteditable="true"], main [contenteditable="true"][role="textbox"], form [contenteditable="true"], [data-testid="composer"] [contenteditable="true"], main [contenteditable="true"]:not(article *,pre *,code *))';
+  let editor;
+  const prefix='html.vazir-on:not(.rastix-grok) ';
+  const sheet = new CSSStyleSheet();
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  let last = '', pending = false;
+  function sample(el) {
+    if (el.tagName === 'TEXTAREA') return el.value.slice(0,512);
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_ALL);
+    let s = '';
+    for (let i=0; i<32 && s.length<512; i++) {
+      const n = walker.nextNode();
+      if (!n) break;
+      if (n.nodeType === 3) s += n.substringData(0,512-s.length);
+    }
+    return s;
+  }
+  function paint() {
+    pending = false;
+    if (!editor?.isConnected) editor=document.activeElement?.closest(match) || document.querySelector(match);
+    if (!editor) return;
+    let path='';
+    for(let n=editor;n && n!==document.documentElement;n=n.parentElement) {
+      if(n.id==='prompt-textarea') { path=' #prompt-textarea'+path; break; }
+      let index=1;
+      for(let prev=n.previousElementSibling;prev && index<=128;prev=prev.previousElementSibling) index++;
+      if(index>128) { path=' '+match+':focus-within'; break; }
+      path=' > '+n.localName+':nth-child('+index+')'+path;
+    }
+    const root=prefix.trimEnd()+path+match;
+    const rtl = [], ltr = [];
+    function classify(node, selector) {
+      const s = sample(node);
+      const fa = (s.match(/[ء-غف-يپچژکگیۀآ]/g)||[]).length;
+      const en = (s.match(/[a-z]/gi)||[]).length;
+      if (!fa && !en) return;
+      const persian = fa && (fa*3 >= en || /^[^a-z]*[ء-غف-يپچژکگیۀآ]/i.test(s) ||
+        /(?:^|\s)(و|رو|را|با|در|برای|به|از)(?:\s|$)/.test(s));
+      (persian ? rtl : ltr).push(selector);
+    }
+    if (editor) {
+      // Bound the walk, even for a very large paste. Do not write to the editor.
+      let remaining=48;
+      function visit(el,path,depth) {
+        if (!remaining) return;
+        remaining--;
+        if (el.matches('code,pre,svg,math,[contenteditable="false"]')) return;
+        if (depth>=4 || el.matches('p,textarea') || !el.firstElementChild) {
+          classify(el,path);
+          return;
+        }
+        let found=false, i=0;
+        for(let child=el.firstElementChild;child && remaining && i<48;child=child.nextElementSibling) {
+          i++;
+          if (!child.matches('p,div,section,blockquote,li,ul,ol')) continue;
+          found=true;
+          visit(child,path+' > '+child.localName+':nth-child('+i+')',depth+1);
+        }
+        if (!found) classify(el,path);
+      }
+      visit(editor,root,0);
+    }
+    const rule = (items,dir) => items.length ? items.join(',') +
+      '{direction:'+dir+' !important;text-align:start !important;unicode-bidi:isolate !important;}' : '';
+    const css = rule(rtl,'rtl') + rule(ltr,'ltr');
+    if (css !== last) { sheet.replaceSync(css); last = css; }
+  }
+  function queue(e) {
+    if (e.isComposing) return;
+    const target=e.target.closest?.(match);
+    if (!target) return;
+    editor=target;
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(paint);
+  }
+  for (const type of ['focusin','input','compositionend','focusout'])
+    document.addEventListener(type,queue,true);
+  paint();
 })();
