@@ -8,11 +8,11 @@
 
 راستیکس جهت هر بخش از گفت‌وگو را جداگانه بررسی می‌کند. مثلاً در جملهٔ «برای نصب بسته، دستور `npm install` را در Terminal اجرا کن» متن فارسی راست‌به‌چپ نمایش داده می‌شود و دستور انگلیسی جهت خودش را حفظ می‌کند. افزونه ظاهر صفحه را تغییر می‌دهد و متن پیام‌ها را بازنویسی نمی‌کند.
 
-**نسخهٔ ۱.۷.۲** · [راهنمای نصب](#install) · [حریم خصوصی](PRIVACY.md) · [تغییرات](CHANGELOG.md) · [آزمون‌ها](tests/README.md)
+**نسخهٔ ۱.۷.۴** · [راهنمای نصب](#install) · [حریم خصوصی](PRIVACY.md) · [تغییرات](CHANGELOG.md) · [آزمون‌ها](tests/README.md)
 
-[دانلود نسخهٔ کروم](https://github.com/shahinsa-code/rastix/releases/download/v1.7.2/Rastix-v1.7.2-Chrome.zip) · [یادداشت انتشار](releases/v1.7.2.md)
+[دانلود نسخهٔ کروم](https://github.com/shahinsa-code/rastix/releases/download/v1.7.4/Rastix-v1.7.4-Chrome.zip) · [یادداشت انتشار](releases/v1.7.4.md)
 
-در نسخهٔ ۱.۷.۲، ترتیب ستون‌های جدول‌های دارای جهت خودکار حفظ می‌شود. عنوان‌ها و متن سلول‌ها همچنان با وزیرمتن وسط‌چین هستند. آیکن جدید راستیکس در ۸ اندازه برای نوار ابزار و فهرست افزونه‌های کروم آماده شده است.
+در نسخهٔ ۱.۷.۴، تیترها و فهرست‌های فارسی در بلوک‌های Markdown سازگار با فونت وزیرمتن و جهت مناسب هر خط نمایش داده می‌شوند. متن اصلی و رنگ‌بندی برای خواندن و کپی حفظ می‌شوند.
 
 ## قابلیت‌ها
 
@@ -40,7 +40,7 @@
 
 ## نصب در Chrome
 
-۱. از بخش **Releases** در صفحهٔ مخزن، فایل **Rastix-v1.7.2-Chrome.zip** را از قسمت **Assets** دریافت کن.
+۱. از بخش **Releases** در صفحهٔ مخزن، فایل **Rastix-v1.7.4-Chrome.zip** را از قسمت **Assets** دریافت کن.
 
 ۲. فایل را در پوشه‌ای ثابت از حالت فشرده خارج کن. فایل `manifest.json` باید مستقیماً داخل پوشهٔ انتخابی باشد.
 
@@ -75,9 +75,9 @@
 
 Rastix is an independent Chrome extension for Persian and mixed Persian–English text in ChatGPT and Grok. It bundles Vazirmatn, adjusts direction per text block, supports streaming responses, keeps code left-to-right and centers compatible tables and bar-chart labels. It batches updates to reduce work during scrolling. Live performance gains have not been measured.
 
-Version 1.7.2 preserves native column order in auto-direction tables and adds a transparent teal icon in eight sizes. Rastix displays Persian text in compatible Plain text blocks, improves English-first Persian drafts and visually corrects dollar and percent signs in compatible ChatGPT editors. Selecting text or editing inside a number temporarily restores native rendering.
+Version 1.7.4 improves Persian Markdown layout and first-line typography. Rastix preserves native column order in auto-direction tables and adds a transparent teal icon in eight sizes. Rastix displays Persian text in compatible Plain text blocks, improves English-first Persian drafts and visually corrects dollar and percent signs in compatible ChatGPT editors. Selecting text or editing inside a number temporarily restores native rendering.
 
-Download `Rastix-v1.7.2-Chrome.zip` from Releases, extract it, enable Developer mode at `chrome://extensions/`, choose **Load unpacked** and select the folder containing `manifest.json`. From a checkout, select `extension/`. Refresh open tabs. Updates are manual.
+Download `Rastix-v1.7.4-Chrome.zip` from Releases, extract it, enable Developer mode at `chrome://extensions/`, choose **Load unpacked** and select the folder containing `manifest.json`. From a checkout, select `extension/`. Refresh open tabs. Updates are manual.
 
 <div dir="rtl">
 

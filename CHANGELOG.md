@@ -1,3 +1,12 @@
+# Rastix 1.7.4 — 2026-12-27
+
+## نمایش بهتر Markdown فارسی
+
+- تیترها، فهرست‌ها و متن فارسی در بلوک‌های Markdown سازگار با فونت وزیرمتن نمایش داده می‌شوند.
+- جهت هر خط با توجه به اولین حرف تعیین می‌شود. خطوط انگلیسی چپ‌چین می‌مانند.
+- رنگ‌بندی و متن اصلی برای کپی حفظ می‌شوند.
+- نمایش سطر اول بعضی پیام‌های فارسی بهبود یافته است.
+
 # Rastix 1.7.2 — 2026-12-26
 
 - Preserve native table column order inside auto-direction containers. Apply text direction through CSS there so the browser can still detect the surrounding direction.

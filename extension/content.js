@@ -184,7 +184,7 @@
       for (const record of records) {
         const el = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
         if (el && record.type==='childList') globalThis.__rastixAmountsChanged?.(el);
-        if (el) { const pre = el.closest("pre,.cm-editor,[data-rx-source],.language-plaintext,.language-text"); if (pre) { globalThis.__rastixPlain?.(pre.closest("pre") || pre); continue; } if (el.hasAttribute("data-rx-card")) globalThis.__rastixPlain?.(el); }
+        if (el) { const pre = el.closest("pre,.cm-editor,[data-rx-md],[data-rx-card],.language-markdown,.language-md,[data-language='markdown' i],[data-rx-source],.language-plaintext,.language-text"); if (pre) { globalThis.__rastixPlain?.(pre.closest("pre") || pre); continue; } if (el.hasAttribute("data-rx-card")) globalThis.__rastixPlain?.(el); }
         if (!el || el.closest(IGNORE)) continue;
         queueAncestors(el);
         if (record.type === 'childList') for (const added of record.addedNodes) {

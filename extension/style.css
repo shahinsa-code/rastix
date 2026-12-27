@@ -1,5 +1,14 @@
 html.vazir-on.vazir-font-ready body,
-html.vazir-on.vazir-font-ready body :is(button, input, select, textarea, label, p, li, h1, h2, h3, h4, h5, h6, dt, dd, td, th, blockquote, summary, [contenteditable="true"], [role="textbox"], [data-message-author-role], .whitespace-pre-wrap, .font-sans, .markdown, .prose, .rastix-grok :is([data-vz-dir], .message-bubble, .response-content-markdown, [data-message-id], .tiptap, .ProseMirror)):not(:where(svg, math, .katex, .katex-display, code, pre, kbd, samp, [class*="font-mono"], .monaco-editor, .cm-editor, .material-icons, [class*="material-icons"], [class*="material-symbols"], .fa, .fas, .far, .fab, .fal, .fad, .fat, .fa-solid, .fa-regular, .fa-brands, [class*="icon-font"], [class*="iconfont"], [class*="font-icon"], [class*="codicon"], [class*="glyphicon"], [data-vz-skip], [data-icon], [role="img"], :is(svg, math, .katex, .katex-display, code, pre, kbd, samp, [class*="font-mono"], .monaco-editor, .cm-editor, .material-icons, [class*="material-icons"], [class*="material-symbols"], .fa, .fas, .far, .fab, .fal, .fad, .fat, .fa-solid, .fa-regular, .fa-brands, [class*="icon-font"], [class*="iconfont"], [class*="font-icon"], [class*="codicon"], [class*="glyphicon"], [data-vz-skip], [data-icon], [role="img"]) *)) {
+html.vazir-on.vazir-font-ready body :is(button, input, select, textarea, label, p, li, h1, h2, h3, h4, h5, h6, dt, dd, td, th, blockquote, summary, [contenteditable="true"], [role="textbox"], [data-message-author-role], .whitespace-pre-wrap, .font-sans, .markdown, .prose, .rastix-grok :is([data-vz-dir], .message-bubble, .response-content-markdown, [data-message-id], .tiptap, .ProseMirror),
+/* Inline prose and secondary notes can declare a different font from their
+   parent. Preserve native size, weight, color, text direction and emphasis. */
+:is(.markdown, .prose, [data-message-author-role], .message-bubble, .response-content-markdown, [data-message-id], main article)
+  :is(span, small, strong, em, b, i, a, mark, s, u, cite, q, figcaption, sub, sup, time, div[data-vz-dir], div.text-sm, div.text-xs, div.text-token-text-secondary):not(:where(
+    [contenteditable], [contenteditable] *, [role="textbox"], [role="textbox"] *,
+    button, button *, [role="button"], [role="button"] *, [aria-hidden="true"], [aria-hidden="true"] *,
+    mjx-container, mjx-container *, .MathJax, .MathJax *, [class*="mathjax" i], [class*="mathjax" i] *,
+    [class*="icon-"], [class*="icon-"] *, .icon, .icon *, [class~="bi"], [class~="bi"] *
+  ))):not(:where(svg, math, .katex, .katex-display, code, pre, kbd, samp, [class*="font-mono"], .monaco-editor, .cm-editor, .material-icons, [class*="material-icons"], [class*="material-symbols"], .fa, .fas, .far, .fab, .fal, .fad, .fat, .fa-solid, .fa-regular, .fa-brands, [class*="icon-font"], [class*="iconfont"], [class*="font-icon"], [class*="codicon"], [class*="glyphicon"], [data-vz-skip], [data-icon], [role="img"], :is(svg, math, .katex, .katex-display, code, pre, kbd, samp, [class*="font-mono"], .monaco-editor, .cm-editor, .material-icons, [class*="material-icons"], [class*="material-symbols"], .fa, .fas, .far, .fab, .fal, .fad, .fat, .fa-solid, .fa-regular, .fa-brands, [class*="icon-font"], [class*="iconfont"], [class*="font-icon"], [class*="codicon"], [class*="glyphicon"], [data-vz-skip], [data-icon], [role="img"]) *)) {
   font-family: "VazirmatnExt", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif !important;
 }
 html.vazir-on [data-vz-dir] {
@@ -105,11 +114,11 @@ html.vazir-on:not(.rastix-grok) :is(#prompt-textarea, .ProseMirror[contenteditab
   unicode-bidi: isolate !important;
 }
 /* Isolate semantic inline code without wrapping ordinary text nodes. */
-html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) :is(pre, code, kbd, samp):not([data-rx-prose]):not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) {
+html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) :is(pre, code, kbd, samp):not([data-rx-prose],[data-rx-md]):not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) {
   direction: ltr !important;
   unicode-bidi: isolate !important;
 }
-html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) pre:not([data-rx-prose]):not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) { text-align: left !important; }
+html.vazir-on :is(main, .rastix-grok :is([role="main"], .message-bubble, .response-content-markdown, [data-message-id])) pre:not([data-rx-prose],[data-rx-md]):not(:where(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"], :is(#prompt-textarea, .ProseMirror, textarea, input, [contenteditable]:not([contenteditable="false"]), [role="textbox"]) *)) { text-align: left !important; }
 
 html.vazir-on :is(td, th, [role="cell"], [role="columnheader"], [role="rowheader"]) [data-vz-dir] { text-align: center !important; }
 
@@ -206,3 +215,21 @@ html.vazir-on body pre [data-rx-line] {
 }
 html.vazir-on body pre [data-rx-line] bdi {direction:ltr !important;unicode-bidi:isolate !important;}
 html.vazir-on [data-rx-source] {display:none!important}
+
+/* Read-only Persian Markdown source. Preserve native selection and highlighting. */
+html.vazir-on body [data-rx-md],
+html.vazir-on body [data-rx-md] :is(.cm-line,.line,[data-line]) {
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+  text-align: start !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+html.vazir-on body code[data-rx-md] { display:block !important; }
+html.vazir-on body [data-rx-md],
+html.vazir-on body [data-rx-md] :is(span,div,b,i,strong,em) {
+  font-family: VazirmatnExt, Tahoma, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.9 !important;
+  letter-spacing: normal !important;
+}

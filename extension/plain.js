@@ -6,6 +6,8 @@
   const seen = new WeakMap();
   const skip = '[contenteditable]:not([contenteditable="false"]),.cm-editor,.monaco-editor,.katex,math,svg,[role="textbox"],[data-vz-skip]';
   const plain = /^(?:plain[ _-]?text|text|txt|normal|none|متن ساده)$/i;
+  const markdown = /^(?:markdown|md|gfm)$/i;
+  const mdTarget = '.language-markdown,.language-md,.language-gfm,[data-language="markdown" i],[data-language="md" i],[data-lang="markdown" i]';
   const fa = /[ء-غف-يپچژکگیۀآ]/;
   const codeLike = /^[ \t]*(?:[{}[\]]|<\/?[a-z!]|\$\s|#!|\/\/|\/\*|(?:function|import|from|def|class|const|let|var|return|print|echo|SELECT|UPDATE|INSERT|CREATE|DELETE|npm|git|pip|sudo|curl|python|docker|export|if|for|while)\b|[\w.-]+\s*[=(]|"[^"]+"\s*:)|=>|[;{}]\s*$/im;
   function language(pre, body) {
@@ -13,10 +15,17 @@
       if (!node) continue;
       const hint=node.dataset.language || node.dataset.lang ||
         (node.getAttribute('class')||'').match(/(?:^|\s)(?:language|lang)-([^\s]+)/i)?.[1];
-      if (hint) return plain.test(hint.trim()) ? 1 : -1;
+      if (hint) return markdown.test(hint.trim()) ? 2 : plain.test(hint.trim()) ? 1 : -1;
     }
     for(let el=pre,i=0;el && i<3;i++,el=el.parentElement) {
       const head=el.previousElementSibling;
+      const header=el.firstElementChild;
+      for(const h of [head,header]) {
+        if(!h || h.childElementCount>12 || h.contains(body) || h.matches('pre,code,article,main') || h.querySelector('pre,code,.cm-content')) continue;
+        if(h.textContent.length>180) continue;
+        if(markdown.test(h.textContent.trim()) || (h.querySelector('button') &&
+          Array.from(h.querySelectorAll('span,div')).some(n=>!n.children.length && markdown.test(n.textContent.trim())))) return 2;
+      }
       if (head && head.childElementCount<12 && plain.test(head.textContent.trim().slice(0,60))) return 1;
       if (el.contains(body) && el.firstElementChild && !el.firstElementChild.contains(body)
           && plain.test(el.firstElementChild.textContent.trim().slice(0,60))) return 1;
@@ -40,8 +49,8 @@
       for(let next=branch.nextElementSibling;next;next=next.nextElementSibling) {
         if(next.matches('button,svg,[role="button"]')) continue;
         if(next.matches(targets) || next.querySelector(targets) ||
-            (fa.test(next.textContent) && !next.querySelector('button'))) {
-          parent.setAttribute('data-rx-card','');
+            (plain.test(label.textContent.trim()) && fa.test(next.textContent) && !next.querySelector('button'))) {
+          parent.setAttribute('data-rx-card',markdown.test(label.textContent.trim())?'md':'');
           return parent;
         }
       }
@@ -51,10 +60,10 @@
   globalThis.__rxInspect=node=>{
     if (!node || node.nodeType!==1) return;
     if(node.matches("code") && node.closest("pre")) return;
-    if(node.matches('pre,.cm-editor,.language-plaintext,.language-text,[data-language="plaintext"]'))
+    if(node.matches(mdTarget) || node.matches('pre,.cm-editor,.language-plaintext,.language-text,[data-language="plaintext"]'))
       globalThis.__rastixPlain(node);
     if(node.firstChild?.nodeType===3 && node.firstChild.length<40 &&
-       plain.test(node.firstChild.data.trim()) && !node.closest('code,[contenteditable="true"]')) {
+       (plain.test(node.firstChild.data.trim()) || (markdown.test(node.firstChild.data.trim()) && !node.closest('p,li,button,h1,h2,h3,h4,h5,h6'))) && !node.closest('code,[contenteditable="true"]')) {
       const card=findCard(node);
       if(card) globalThis.__rastixPlain(card);
     }
@@ -116,6 +125,18 @@
   function render(pre) {
     if (!pre.isConnected || (pre.matches('code') && pre.closest('pre'))) return;
     const card=pre.closest('[data-rx-card]');
+    // Let Chromium resolve the bidi base per newline, keeping syntax tokens and copy text intact.
+    const mdBody=(!card && pre.matches('.cm-editor') ? pre.querySelector('.cm-content') : null) || ((!card && pre.matches('pre') && !pre.querySelector('button,.cm-editor,code'))
+      ? pre : source(card || pre) || pre);
+    const lang=language(mdBody.closest('pre') || pre,mdBody);
+    if(lang===2 || (lang===0 && card?.dataset.rxCard==='md')) {
+      const editable=mdBody.closest('[contenteditable="true"],.ProseMirror,#prompt-textarea');
+      const safe=(!editable || editable.matches('.cm-content[aria-readonly="true"]')) &&
+        !mdBody.matches('button,article,main,body') && !mdBody.querySelector('button,textarea,input,svg,[contenteditable="true"]');
+      mdBody.toggleAttribute('data-rx-md',safe && fa.test(mdBody.textContent));
+      return;
+    }
+    mdBody.removeAttribute('data-rx-md');
     const existing=pre.matches('[data-rx-source]') ? pre : pre.querySelector('[data-rx-source]');
     if(existing) {preview(existing);return;}
     if(card || pre.matches('.language-plaintext,.language-text,[data-language="plaintext"]') || pre.querySelector('button,.cm-editor')) {
