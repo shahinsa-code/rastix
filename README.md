@@ -10,11 +10,11 @@
 
 **نسخهٔ ۱.۷.۴** · [راهنمای نصب](#install) · [حریم خصوصی](PRIVACY.md) · [تغییرات](CHANGELOG.md) · [آزمون‌ها](tests/README.md)
 
-<p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/shahinsa-code/rastix@2da4e6a9550a5a4d19d3d511c793b3c3a6848b8d/assets/Rastix-Showcase-v1.7.4.mp4"><img src="assets/showcase-v1.7.4.jpg" width="520" alt="تماشای ویدئوی ۸۰ ثانیه‌ای معرفی ۱۱ قابلیت راستیکس"></a>
-  <br>
-  <a href="https://cdn.jsdelivr.net/gh/shahinsa-code/rastix@2da4e6a9550a5a4d19d3d511c793b3c3a6848b8d/assets/Rastix-Showcase-v1.7.4.mp4"><strong>تماشای ویدئوی معرفی راستیکس</strong></a> · ۸۰ ثانیه · بدون صدا
-</p>
+### نمایش ۱۱ قابلیت راستیکس در ۸۰ ثانیه
+
+https://github.com/user-attachments/assets/caacf91f-9a0d-4be6-9fd3-b1b4ef50390b
+
+اگر ویدئو پخش نشد، [نسخهٔ اصلی را باز کنید](https://cdn.jsdelivr.net/gh/shahinsa-code/rastix@2da4e6a9550a5a4d19d3d511c793b3c3a6848b8d/assets/Rastix-Showcase-v1.7.4.mp4).
 
 [دانلود نسخهٔ کروم](https://github.com/shahinsa-code/rastix/releases/download/v1.7.4/Rastix-v1.7.4-Chrome.zip) · [یادداشت انتشار](releases/v1.7.4.md)
 
