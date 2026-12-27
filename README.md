@@ -19,7 +19,8 @@ https://github.com/user-attachments/assets/caacf91f-9a0d-4be6-9fd3-b1b4ef50390b
 </div>
 
 <p align="center">
-  <a href="https://github.com/shahinsa-code/rastix/releases/latest"><img src="assets/download.png" width="350" alt="دانلود آخرین نسخهٔ راستیکس برای کروم"></a>
+  <!-- Publish the tested ZIP as Rastix-Chrome.zip with every release for the direct download below. -->
+  <a href="https://github.com/shahinsa-code/rastix/releases/latest/download/Rastix-Chrome.zip"><img src="assets/download.png" width="350" alt="دانلود آخرین نسخهٔ راستیکس برای کروم"></a>
 </p>
 
 <p align="center" dir="rtl">
