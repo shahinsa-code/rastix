@@ -14,7 +14,7 @@
 
 <div align="center">
 
-https://github.com/user-attachments/assets/caacf91f-9a0d-4be6-9fd3-b1b4ef50390b
+https://github.com/user-attachments/assets/7af4e25d-eec9-42a8-b344-7f180dc7d620
 
 </div>
 
@@ -26,7 +26,7 @@ https://github.com/user-attachments/assets/caacf91f-9a0d-4be6-9fd3-b1b4ef50390b
 <p align="center" dir="rtl">
   <a href="https://github.com/shahinsa-code/rastix/releases/download/v1.7.4/Rastix-v1.7.4-Chrome.zip">دانلود مستقیم نسخهٔ ۱.۷.۴</a> ·
   <a href="releases/v1.7.4.md">یادداشت انتشار</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/shahinsa-code/rastix@2da4e6a9550a5a4d19d3d511c793b3c3a6848b8d/assets/Rastix-Showcase-v1.7.4.mp4">ویدئوی اصلی</a>
+  <a href="https://cdn.jsdelivr.net/gh/shahinsa-code/rastix@1d7da801edd0ed8c086c732b8e6e9c22ec1ced94/assets/Rastix-Showcase-v1.7.4.mp4">ویدئوی اصلی</a>
 </p>
 
 در نسخهٔ ۱.۷.۴، تیترها و فهرست‌های فارسی در بلوک‌های Markdown سازگار با فونت وزیرمتن و جهت مناسب هر خط نمایش داده می‌شوند. متن اصلی و رنگ‌بندی برای خواندن و کپی حفظ می‌شوند.
