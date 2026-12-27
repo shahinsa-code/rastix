@@ -10,7 +10,7 @@
 
 **نسخهٔ ۱.۷.۴** · [راهنمای نصب](#install) · [حریم خصوصی](PRIVACY.md) · [تغییرات](CHANGELOG.md) · [آزمون‌ها](tests/README.md)
 
-<h3 align="center">نمایش ۱۱ قابلیت راستیکس در ۸۰ ثانیه</h3>
+<div align="center"><h3 align="center">نمایش ۱۱ قابلیت راستیکس در ۸۰ ثانیه</h3></div>
 
 <div align="center">
 
