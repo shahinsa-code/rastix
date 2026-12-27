@@ -10,6 +10,12 @@
 
 **نسخهٔ ۱.۷.۴** · [راهنمای نصب](#install) · [حریم خصوصی](PRIVACY.md) · [تغییرات](CHANGELOG.md) · [آزمون‌ها](tests/README.md)
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/shahinsa-code/rastix/main/assets/Rastix-Showcase-v1.7.4.mp4"><img src="assets/showcase-v1.7.4.jpg" width="520" alt="تماشای ویدئوی ۸۰ ثانیه‌ای معرفی ۱۱ قابلیت راستیکس"></a>
+  <br>
+  <a href="https://raw.githubusercontent.com/shahinsa-code/rastix/main/assets/Rastix-Showcase-v1.7.4.mp4"><strong>تماشای ویدئوی معرفی راستیکس</strong></a> · ۸۰ ثانیه · بدون صدا
+</p>
+
 [دانلود نسخهٔ کروم](https://github.com/shahinsa-code/rastix/releases/download/v1.7.4/Rastix-v1.7.4-Chrome.zip) · [یادداشت انتشار](releases/v1.7.4.md)
 
 در نسخهٔ ۱.۷.۴، تیترها و فهرست‌های فارسی در بلوک‌های Markdown سازگار با فونت وزیرمتن و جهت مناسب هر خط نمایش داده می‌شوند. متن اصلی و رنگ‌بندی برای خواندن و کپی حفظ می‌شوند.
