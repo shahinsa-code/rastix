@@ -1,0 +1,94 @@
+name: Rastix Chrome download
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chrome-zip-${{ github.event.release.tag_name || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Publish and verify the stable ZIP filename
+        shell: python
+        run: |
+          import hashlib, io, json, os, re, subprocess, zipfile
+          from pathlib import Path, PurePosixPath
+
+          def gh(*args):
+              return subprocess.check_output(['gh', *args])
+
+          repo = os.environ['GH_REPO']
+          tag = os.environ.get('RELEASE_TAG')
+          if tag and not re.fullmatch(r'v?[0-9]+(?:\.[0-9]+){1,3}(?:-[a-zA-Z0-9.-]+)?', tag):
+              raise ValueError('Expected a version tag like v1.7.4')
+          endpoint = 'tags/' + tag if tag else 'latest'
+          release = json.loads(gh('api', f'repos/{repo}/releases/{endpoint}'))
+          tag = release['tag_name']
+          if release['draft'] or not re.fullmatch(r'v?[0-9]+(?:\.[0-9]+){1,3}(?:-[a-zA-Z0-9.-]+)?', tag):
+              raise ValueError('Expected a published version tag')
+          version = tag.removeprefix('v').split('-')[0]
+          stable = 'Rastix-Chrome.zip'
+          versioned = f'Rastix-v{version}-Chrome.zip'
+          names = {a['name'] for a in release['assets']}
+
+          def download(name):
+              return gh('release', 'download', tag, '--pattern', name, '--output', '-')
+
+          def build():
+              # Read files from the tagged source without executing or extracting them.
+              source = gh('api', f'repos/{repo}/zipball/{tag}')
+              buf = io.BytesIO()
+              with zipfile.ZipFile(io.BytesIO(source)) as tree, zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as out:
+                  for path in sorted(tree.namelist()):
+                      parts = path.split('/', 2)
+                      if len(parts) == 3 and parts[1] == 'extension' and not path.endswith('/'):
+                          out.writestr(zipfile.ZipInfo(parts[2]), tree.read(path), zipfile.ZIP_DEFLATED)
+              return buf.getvalue()
+
+          def validate(data):
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  files = z.namelist()
+                  if len(set(files)) != len(files) or any(p.startswith('/') or '\\' in p or '..' in PurePosixPath(p).parts for p in files):
+                      raise ValueError('Invalid archive paths')
+                  manifest = json.loads(z.read('manifest.json'))
+                  if manifest['version'] != version or z.testzip():
+                      raise ValueError('Wrong manifest version or corrupt ZIP')
+                  for group in manifest['content_scripts']:
+                      for path in group.get('js', []) + group.get('css', []):
+                          z.getinfo(path)
+                  for path in manifest.get('icons', {}).values():
+                      z.getinfo(path)
+
+          if versioned in names:
+              data = download(versioned)
+              print('Using', versioned)
+              if not os.environ.get('RELEASE_TAG'):
+                  validate(build())
+                  print('Tagged source packaging check passed')
+          elif stable in names:
+              data = download(stable)
+          else:
+              data = build()
+              print('Built extension from', tag)
+          validate(data)
+          if stable not in names:
+              Path(stable).write_bytes(data)
+              gh('release', 'upload', tag, stable)
+              print('Uploaded', stable)
+          else:
+              print('Existing asset preserved')
+          if download(stable) != data:
+              raise ValueError('Asset differs from expected ZIP. Review before replacing.')
+          print('Verified', tag, stable, hashlib.sha256(data).hexdigest())
