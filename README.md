@@ -10,7 +10,7 @@
 
 **نسخهٔ ۱.۷.۴** · [راهنمای نصب](#install) · [حریم خصوصی](PRIVACY.md) · [تغییرات](CHANGELOG.md) · [آزمون‌ها](tests/README.md)
 
-### نمایش ۱۱ قابلیت راستیکس در ۸۰ ثانیه
+<h3 align="center">نمایش ۱۱ قابلیت راستیکس در ۸۰ ثانیه</h3>
 
 <div align="center">
 
@@ -18,9 +18,15 @@ https://github.com/user-attachments/assets/caacf91f-9a0d-4be6-9fd3-b1b4ef50390b
 
 </div>
 
-اگر ویدئو پخش نشد، [نسخهٔ اصلی را باز کنید](https://cdn.jsdelivr.net/gh/shahinsa-code/rastix@2da4e6a9550a5a4d19d3d511c793b3c3a6848b8d/assets/Rastix-Showcase-v1.7.4.mp4).
+<p align="center">
+  <a href="https://github.com/shahinsa-code/rastix/releases/latest"><img src="assets/download.png" width="350" alt="دانلود آخرین نسخهٔ راستیکس برای کروم"></a>
+</p>
 
-[دانلود نسخهٔ کروم](https://github.com/shahinsa-code/rastix/releases/download/v1.7.4/Rastix-v1.7.4-Chrome.zip) · [یادداشت انتشار](releases/v1.7.4.md)
+<p align="center" dir="rtl">
+  <a href="https://github.com/shahinsa-code/rastix/releases/download/v1.7.4/Rastix-v1.7.4-Chrome.zip">دانلود مستقیم نسخهٔ ۱.۷.۴</a> ·
+  <a href="releases/v1.7.4.md">یادداشت انتشار</a> ·
+  <a href="https://cdn.jsdelivr.net/gh/shahinsa-code/rastix@2da4e6a9550a5a4d19d3d511c793b3c3a6848b8d/assets/Rastix-Showcase-v1.7.4.mp4">ویدئوی اصلی</a>
+</p>
 
 در نسخهٔ ۱.۷.۴، تیترها و فهرست‌های فارسی در بلوک‌های Markdown سازگار با فونت وزیرمتن و جهت مناسب هر خط نمایش داده می‌شوند. متن اصلی و رنگ‌بندی برای خواندن و کپی حفظ می‌شوند.
 
