@@ -12,7 +12,11 @@
 
 ### نمایش ۱۱ قابلیت راستیکس در ۸۰ ثانیه
 
+<div align="center">
+
 https://github.com/user-attachments/assets/caacf91f-9a0d-4be6-9fd3-b1b4ef50390b
+
+</div>
 
 اگر ویدئو پخش نشد، [نسخهٔ اصلی را باز کنید](https://cdn.jsdelivr.net/gh/shahinsa-code/rastix@2da4e6a9550a5a4d19d3d511c793b3c3a6848b8d/assets/Rastix-Showcase-v1.7.4.mp4).
 
